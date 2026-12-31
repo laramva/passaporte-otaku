@@ -58,7 +58,7 @@ const GLOS=[
 ['Canônico','正史','O que faz parte da história oficial.'],
 ['Arco','編','Bloco de episódios que conta uma parte completa da história.'],
 ['Temporada','クール','No Japão, um bloco de uns 12 episódios se chama “cour”. Por isso tantos animes têm 12 ou 24.'],
-['OVA','オヴァ','Episódio lançado direto em vídeo, fora da TV. Costuma ser extra.'],
+['OVA','OVA','Episódio lançado direto em vídeo, fora da TV. Costuma ser extra.'],
 ['Opening e ending','OP / ED','As músicas de abertura e encerramento. Pular a primeira vez é quase crime.'],
 ['Seiyuu','声優','Dublador japonês. Muitos são tratados como estrelas.'],
 ['Sakuga','作画','Aquele momento em que a animação fica absurdamente boa.'],
