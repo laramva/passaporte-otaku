@@ -129,6 +129,7 @@ $('d').addEventListener('click',e=>{if(e.target==$('d'))$('d').close()});$('d').
 const VS=['hoje','gosto','trilhas','catalogo','diario','manual','acesso'];
 async function rota(){if(location.hash.startsWith('#levar=')){recebe();tudo()}
 if(location.hash.startsWith('#codigo=')){const c=decodeURIComponent(location.hash.slice(8));history.replaceState(null,'','#acesso');if(!pago)try{await ativa(c);tudo()}catch{avisa('Não consegui ativar por este link. Digite o código.')}}
-let h=location.hash.slice(1);if(!VS.includes(h))h='hoje';if(h=='hoje'&&vazio())h='gosto';for(const v of VS)$('v-'+v).hidden=v!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(h=='gosto'?'hoje':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+let h=location.hash.slice(1);if(!VS.includes(h))h='hoje';if(h=='hoje'&&vazio()){h='gosto';history.replaceState(null,'','#gosto')}for(const v of VS)$('v-'+v).hidden=v!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(h=='gosto'?'hoje':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',rota);
+$('embarca').addEventListener('click',()=>{if(vazio())return avisa('Escolha pelo menos um para o Kippu ter por onde começar.');location.hash='#hoje'});
 (async()=>{manual();tudo();const k=(()=>{try{return localStorage.getItem(KC)}catch{}})();if(k)try{await abreConteudo(de64(k));tudo()}catch{avisa('Não consegui abrir a parte paga agora. Se continuar, digite seu código de novo.')}await rota();if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
