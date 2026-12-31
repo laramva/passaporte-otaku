@@ -46,7 +46,7 @@ const obra={ghibli:'chihiro',sailor:'sailormoon'},pula=new Set();
 function trilha(){const p=E.p,g={};p.gosta.forEach(s=>{for(const[k,v]of Object.entries(vec(S[s][1])))g[k]=(g[k]||0)+v});
 const cabe=a=>!p.tempo||(p.tempo=='filme'?a.t=='f':p.tempo=='curta'?a.t=='s'&&a.q<=13:a.t=='s'&&!(a.q<=13));
 const c=A.filter(a=>!feito(a.id)&&cabe(a)&&!a.al.some(x=>p.evitar.includes(x))).map(a=>{const li=Object.keys(a.p);let n=.5*cos(g,a.tg)+.5*Math.max(0,...p.gosta.map(s=>cos(vec(S[s][1]),a.tg)))+Math.min(3,li.filter(s=>p.gosta.includes(s)).length)*.14;
-if(st(a.id)=='quero')n+=.1;if(li.some(s=>E.d[obra[s]||s]?.nota==5))n+=.18;if(a.al.includes('abuso'))n-=.12;if(typeof a.q=='string'||(a.t=='s'&&a.q>60))n-=.15;if(p.clima)n+=Math.max(...CL[p.clima][1].split(' ').map(k=>a.tg[k]||0))*.17;return{a,n,v:0}});
+if(st(a.id)=='quero')n+=.1;if(li.some(s=>E.d[obra[s]||s]?.nota==5))n+=.18;if(a.al.includes('abuso'))n-=.03;if(typeof a.q=='string'||(a.t=='s'&&a.q>60))n-=.15;if(p.clima)n+=Math.max(...CL[p.clima][1].split(' ').map(k=>a.tg[k]||0))*.17;return{a,n,v:0}});
 const out=[];while(c.length&&out.length<10+pula.size){c.forEach(o=>o.v=o.n-.22*Math.max(0,...out.slice(-3).map(z=>cos(z.tg,o.a.tg)))-(out.slice(-2).some(z=>z.m==o.a.m)?.08:0));c.sort((x,y)=>y.v-x.v);out.push(c.shift().a)}
 return[...out.filter(a=>!pula.has(a.id)),...out.filter(a=>pula.has(a.id))].slice(0,10)}
 function porque(a){const p=E.p,r=Object.keys(a.p).filter(s=>p.gosta.includes(s)).map(s=>[S[s][0],a.p[s]]);if(!r.length){const g=p.gosta.map(s=>[s,cos(vec(S[s][1]),a.tg)]).sort((x,y)=>y[1]-x[1])[0],t=Object.entries(a.tg).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>TG[x[0]]).join(' e ');r.push(g&&g[1]>.35?[S[g[0]][0],`Aqui também há ${t}.`]:['',`Boa porta de entrada para ${t}.`])}
