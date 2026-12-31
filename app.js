@@ -161,7 +161,7 @@ document.addEventListener('change',ev=>{const t=ev.target;if(t.id=='genS'){gen=t
 document.addEventListener('submit',async ev=>{if(ev.target.id!='fc')return;ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;$('fm').textContent='Conferindo…';try{await ativa($('cod').value);tudo();scrollTo(0,0)}catch(e){$('fm').textContent=erroCod(e)}b.disabled=false});
 $('d').addEventListener('click',e=>{if(e.target==$('d'))$('d').close()});
 // a ficha é uma parada do histórico: o voltar do celular fecha a ficha em vez de trocar a tela de trás
-$('d').addEventListener('close',()=>{const id=foco;foco=null;if(!indo&&history.state?.ficha)history.back();tudo();if(!indo)([...document.querySelectorAll(`[data-a="${id}"]`)].find(x=>x.offsetParent)||document.querySelector('section:not([hidden]) h1'))?.focus({preventScroll:true});indo=false});
+$('d').addEventListener('close',()=>{if($('d').open)return;const id=foco;foco=null;if(!indo&&history.state?.ficha)history.back();tudo();if(!indo)([...document.querySelectorAll(`[data-a="${id}"]`)].find(x=>x.offsetParent)||document.querySelector('section:not([hidden]) h1'))?.focus({preventScroll:true});indo=false});
 addEventListener('popstate',()=>{const f=history.state?.ficha;if(f){if(foco!=f)abre(f,true)}else if($('d').open)$('d').close()});
 const VS=['hoje','gosto','trilhas','catalogo','diario','manual','acesso'];
 const NOME={hoje:'Hoje',gosto:'Seus gostos',trilhas:'Trilhas',catalogo:'Catálogo',diario:'Diário',manual:'Manual',acesso:'Código de acesso'};let andou=false;
