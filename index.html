@@ -79,7 +79,7 @@ footer{background:var(--wine);color:#fff;padding-block:26px;font-size:15px}
 <section id="v-gosto" class="bloco claro" hidden><div class="wrap">
  <h2>Conte do que você gosta</h2><p>Não precisa entender de anime. Tudo é salvo quando você toca.</p>
  <div class="passo"><h3>O que você ama?</h3><div class="row" id="q1"></div></div>
- <div class="passo"><h3>Quais animes você já viu ou começou?</h3><p>Eles saem das sugestões.</p><div class="row" id="q2"></div></div>
+ <div class="passo"><h3>Quais animes você já viu ou começou?</h3><p>Eles saem das sugestões. No diário, dê 5 estrelas aos preferidos: eles puxam a trilha.</p><div class="row" id="q2"></div></div>
  <div class="passo"><h3>Está de olho em algum?</h3><p>Ele ganha prioridade na trilha.</p><div class="row" id="q3"></div></div>
  <div class="passo"><h3>O que você prefere não encontrar?</h3><div class="row" id="q4"></div></div>
  <div><a class="b p" href="#hoje">Ver minha trilha</a></div>
@@ -189,7 +189,7 @@ ${arco(530,212,140,100,'#6b1a2a')}${arco(541,223,118,89,'#1f6f78')}
 // --- estado: perfil + diário, local e na conta ---
 const novo=()=>({p:{gosta:[],evitar:[],clima:'',tempo:'',up:0},d:{}});let E=novo();const K='passaporte-otaku';
 try{const s=JSON.parse(localStorage.getItem(K));if(s?.p&&s.d)E=s}catch{}
-const EX={p:{gosta:['wes','her','wild','hora','bebop','akira','ghibli','cyber','demon','danda','naruto'],evitar:[],clima:'',tempo:''},d:{bebop:{st:'visto'},akira:{st:'visto'},chihiro:{st:'visto'},demon:{st:'visto'},danda:{st:'vendo'},naruto:{st:'vendo'},jjk:{st:'quero'}}};
+const EX={p:{gosta:['wes','her','wild','hora','bebop','akira','ghibli','cyber','demon','danda','naruto'],evitar:[],clima:'',tempo:''},d:{bebop:{st:'visto',nota:5},akira:{st:'visto'},chihiro:{st:'visto'},demon:{st:'visto'},danda:{st:'vendo'},naruto:{st:'vendo'},jjk:{st:'quero'}}};
 const vazio=()=>!E.p.gosta.length&&!Object.values(E.d).some(x=>x.st);
 const V=()=>vazio()?{p:{...EX.p,clima:E.p.clima,tempo:E.p.tempo},d:EX.d}:E;
 const local=()=>{try{localStorage.setItem(K,JSON.stringify(E));return true}catch{return false}};
@@ -208,7 +208,7 @@ const cos=(a,b)=>{let s=0,x=0,y=0;for(const k in a){x+=a[k]**2;s+=a[k]*(b[k]||0)
 const pula=new Set();
 function trilha(){const{p,d}=V(),g={};p.gosta.forEach(s=>{if(S[s])for(const[k,v]of Object.entries(vec(S[s][1])))g[k]=(g[k]||0)+v});
 const cabe=a=>!p.tempo||(p.tempo=='filme'?a.t=='f':p.tempo=='curta'?a.t=='s'&&a.q<=13:a.t=='s'&&a.q>13);
-let c=A.filter(a=>!['visto','vendo','larguei'].includes(d[a.id]?.st)&&cabe(a)&&!a.al.some(x=>p.evitar.includes(x))).map(a=>{let n=.5*cos(g,a.tg)+.5*Math.max(0,...p.gosta.map(s=>cos(vec(S[s][1]),a.tg)))+Math.min(3,p.gosta.filter(s=>a.p[s]).length)*.1;if(d[a.id]?.st=='quero')n+=.1;
+let c=A.filter(a=>!['visto','vendo','larguei'].includes(d[a.id]?.st)&&cabe(a)&&!a.al.some(x=>p.evitar.includes(x))).map(a=>{let n=.5*cos(g,a.tg)+.5*Math.max(0,...p.gosta.map(s=>cos(vec(S[s][1]),a.tg)))+Math.min(3,p.gosta.filter(s=>a.p[s]).length)*.1;if(d[a.id]?.st=='quero')n+=.1;if(Object.keys(a.p).some(s=>d[s=='ghibli'?'chihiro':s]?.nota==5))n+=.18;
 if(p.clima)n+=Math.max(...CL[p.clima][1].split(' ').map(k=>a.tg[k]||0))*.17;return{a,n}});
 const out=[];while(c.length&&out.length<10+pula.size){c.forEach(o=>o.v=o.n-.22*Math.max(0,...out.slice(-3).map(z=>cos(z.tg,o.a.tg))));c.sort((x,y)=>y.v-x.v);out.push(c.shift().a)}
 return[...out.filter(a=>!pula.has(a.id)),...out.filter(a=>pula.has(a.id))].slice(0,10)}
