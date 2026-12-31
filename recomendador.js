@@ -38,7 +38,7 @@ function trilhaR({A,CL,base,perfil:p,diario:d={},hoje,semente=1,mostrou={},adiou
     if(fugiu.length)v-=.22*Math.max(...fugiu.map(x=>sim(x.tg,a.tg)))**2;
     // 3. momento e cuidado
     if(p.clima)v+=.2*Math.max(...CL[p.clima][1].split(' ').map(k=>a.tg[k]||0))/3*1.6;
-    if(st(a.id)=='quero')v+=.12;if(novato&&a.dificil)v-=.1;if(a.al.includes('abuso'))v-=.05;if(typeof a.q=='string'||(a.t=='s'&&a.q>60))v-=.12;
+    if(st(a.id)=='quero')v+=.12;if(novato&&a.dificil)v-=.04;if(a.al.includes('abuso'))v-=.05;if(typeof a.q=='string'||(a.t=='s'&&a.q>60))v-=.12;
     // 4. memória: o que já apareceu nos últimos dias descansa; o que foi recusado some por 21 dias
     const m=antes(mostrou[a.id],hoje);if(m)v-=Math.min(.36,.14*m.vezes)*Math.exp(-(hoje-m.dia)/10);
     const fora=adiou[a.id]!=null&&hoje-adiou[a.id]<21;
