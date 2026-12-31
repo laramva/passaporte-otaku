@@ -48,7 +48,7 @@ function trilhaR({A,CL,base,perfil:p,diario:d={},hoje,semente=1,mostrou={},adiou
   const out=[],uso={};
   const tira=(fil)=>{let m=null,mv=-9;for(const c of cand){if(out.includes(c)||c.fora||(fil&&!fil(c)))continue;
     const parecido=Math.max(0,...out.slice(-4).map(o=>sim(o.a.tg,c.a.tg)));
-    const v=c.v-.2*parecido-.07*(uso[c.dono]||0)-(out.slice(-3).some(o=>o.a.m==c.a.m)?.06:0);if(v>mv){mv=v;m=c}}
+    const v=c.v+(out.length>5?.2*sorte(semente,hoje,c.a.id,7):0)-.2*parecido-.07*(uso[c.dono]||0)-(out.slice(-3).some(o=>o.a.m==c.a.m)?.06:0);if(v>mv){mv=v;m=c}}
     if(m){out.push(m);uso[m.dono]=(uso[m.dono]||0)+1}return m};
   while(out.length<n){
     const k=out.length;let ok=null;
