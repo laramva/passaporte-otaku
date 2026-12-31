@@ -1,8 +1,9 @@
 # Passaporte Otaku
 
-Guia de animes para quem está começando: recomenda pelo que você já ama, organiza a lista e guarda a sua opinião.
+Guia de animes para quem está começando. Site: https://laramva.github.io/passaporte-otaku/
 
-Site: https://laramva.github.io/passaporte-otaku/
+- `index.html`: página de venda. `app.html` e `app.js`: o app.
+- `config.js`: preço, link de pagamento e dados de contato.
+- `dados.js`, `conteudo.json` e `acessos.json` são gerados. Não edite à mão.
 
-Um único `index.html`, sem servidor e sem dependências. Os dados de cada pessoa ficam no próprio aparelho.
-Para incluir um anime, acrescente uma linha na lista `A` do `index.html`.
+Os dados de cada pessoa ficam no próprio aparelho. Textos e ilustrações: todos os direitos reservados.

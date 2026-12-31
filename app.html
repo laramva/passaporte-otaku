@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passaporte Otaku</title><meta name="description" content="Seu próximo anime, sua lista e seu diário."><meta name="theme-color" content="#17131f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="estilo.css">
+<style>
+body{padding-bottom:0}
+nav{display:flex}nav a{padding:18px 13px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent;color:#fff}nav a[aria-current]{border-color:var(--sun);color:var(--sun)}
+section[hidden]{display:none}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;min-height:480px}
+.main .foto{position:relative;margin-right:-34px;clip-path:polygon(0 0,100% 0,calc(100% - 64px) 100%,0 100%);background:var(--ink)}
+.main .foto img{position:absolute;inset:0}
+.main .dentro{padding-left:clamp(30px,4.5vw,58px);align-content:center}
+.main h1{font-size:clamp(29px,4.4vw,50px)}
+.trilha{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.tk{width:100%;height:100%;text-align:left;padding:0;display:grid;grid-template-columns:118px minmax(0,1fr);border:3px solid var(--ink);background:#fff}
+.tk .foto{border-right:3px solid var(--ink);min-height:158px;position:relative;overflow:hidden}.tk .foto img{position:absolute;inset:0}
+.tk .d{padding:13px 15px;display:grid;gap:4px;align-content:center}.tk .d span:last-child{font-size:16px;line-height:1.4}
+.tk:hover h3,.cz:hover b{text-decoration:underline;text-decoration-thickness:3px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:20px 12px}
+.cz{border:0;background:none;padding:0;text-align:left;display:grid;gap:6px;align-content:start}.cz .foto{aspect-ratio:3/4;border:3px solid var(--ink);overflow:hidden}.cz b{line-height:1.25;font-weight:800}.cz small{font-size:14px}
+.cadeado{border:3px dashed var(--ink);background:var(--sun);padding:22px;display:grid;gap:12px;align-content:center;justify-items:start}
+#topoD{height:250px;border-bottom:3px solid var(--ink);overflow:hidden}
+.est button{width:48px;height:48px;border:0;background:none;font-size:36px;line-height:1;color:#c9c4d1}.est .on{color:var(--red)}
+.nivel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.barra{height:18px;border:3px solid var(--ink);background:#fff}.barra i{display:block;height:100%;background:var(--red)}
+.car{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
+.selo{display:grid;align-content:start;justify-items:center;text-align:center;gap:6px;font-size:14px;line-height:1.3;color:#5c5668}.selo b{font-size:15px;color:var(--ink)}
+.selo i{font:400 40px/1 "Dela Gothic One",sans-serif;width:88px;height:88px;border-radius:50%;border:3px dashed #a7a1b2;color:#a7a1b2;display:grid;place-items:center}.selo.ok i{border:5px double var(--red);color:var(--red);transform:rotate(-9deg)}
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.tr button{padding:0;text-align:left;border:3px solid var(--ink);background:#fff;display:grid;align-content:start}.tr .foto{height:170px;border-bottom:3px solid var(--ink);overflow:hidden}.tr .d{padding:15px;display:grid;gap:5px}.tr .tit{font-size:20px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}.gl .painel{padding:16px 18px}
+#cartao img{display:block;width:min(310px,84%);margin:auto;border:3px solid var(--ink)}
+#av{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;font-weight:700;z-index:9;max-width:92vw}
+#av:empty{display:none}
+@media(max-width:760px){.topo{position:static}nav{position:fixed;inset:auto 0 0;background:var(--ink);z-index:6;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}nav a{padding:14px 5px 12px;border-bottom:0;border-top:4px solid transparent;font-size:15px}body{padding-bottom:66px}#av{bottom:84px}.main{grid-template-columns:minmax(0,1fr)}.main .foto{height:270px;margin:0 0 -26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 38px),0 100%)}.main .dentro{padding:34px 18px 22px}#topoD{height:200px}}
+</style></head><body>
+<header class="topo"><div class="w"><a class="marca" href="./"><img src="arte/mascote.jpg" alt=""><span>Passaporte Otaku</span></a><nav aria-label="Principal"><a href="#hoje">Hoje</a><a href="#trilhas">Trilhas</a><a href="#catalogo">Catálogo</a><a href="#diario">Diário</a><a href="#manual">Manual</a></nav></div></header>
+<main>
+<section id="v-hoje"><div class="sec sky pontos"><div class="w"><div class="painel main" id="principal"></div>
+<div class="painel dentro"><p class="lab">Qual é o clima de hoje?</p><div class="row" id="climas"></div><p class="lab">Quanto tempo você tem?</p><div class="row" id="tempos"></div><div class="row"><a class="b" href="#gosto">Mudar meus gostos</a></div></div></div></div>
+<div class="sec"><div class="w"><div><span class="jp" lang="ja">旅の続き</span><h2>As próximas paradas</h2></div><ol class="trilha" id="trilha"></ol></div></div></section>
+<section id="v-gosto" hidden><div class="sec sun pontos"><div class="w"><div class="kippu"><img src="arte/mascote.jpg" alt="Kippu, o panda-vermelho maquinista"><p class="fala">Oi! Eu sou o Kippu, maquinista deste trem. Me conta do que você gosta e eu escolho a sua primeira parada. Não precisa entender nada de anime.</p></div>
+<div class="painel dentro"><h3>O que você ama?</h3><p>Escolha pelo menos três.</p><div class="row" id="q1"></div><h3>E destes, algum marcou você?</h3><div class="row" id="q1b"></div></div>
+<div class="painel dentro"><h3>Já viu ou começou algum destes?</h3><p>Eles saem das sugestões. No diário, dê 5 estrelas aos preferidos: eles puxam a trilha.</p><div class="row" id="q2"></div></div>
+<div class="painel dentro"><h3>Está de olho em algum?</h3><div class="row" id="q3"></div></div>
+<div class="painel dentro"><h3>O que você prefere não encontrar?</h3><div class="row" id="q4"></div></div>
+<div><a class="b p" href="#hoje">Embarcar</a></div></div></div></section>
+<section id="v-trilhas" hidden><div class="sec pale pontos"><div class="w"><div><span class="jp" lang="ja">特集</span><h2>Trilhas prontas</h2></div><p>Roteiros fechados, na ordem certa, para quando você sabe a vontade mas não o nome.</p><div class="tr" id="tr"></div><div id="trAberta"></div></div></div></section>
+<section id="v-catalogo" hidden><div class="sec"><div class="w"><div><span class="jp" lang="ja">作品一覧</span><h2>Catálogo</h2></div><label class="campo" for="busca"><span class="lab">Buscar por nome</span><input type="search" id="busca" autocomplete="off"></label><div class="row" id="gen"></div><p id="qt" class="meta" role="status"></p><div class="grade" id="grade"></div></div></div></section>
+<section id="v-diario" hidden><div class="sec sun pontos"><div class="w"><div class="painel dentro nivel" id="nivel"></div></div></div><div class="sec"><div class="w" id="listas"></div></div>
+<div class="sec pale pontos"><div class="w"><div><span class="jp" lang="ja">スタンプ</span><h2>Carimbos</h2></div><div id="selos"></div><div class="painel dentro"><h3>Usar em outro aparelho</h3><p>Copie o link e abra no outro aparelho para levar gostos e diário. Quem tiver o link pode ler o que você escreveu. O código de acesso não vai junto: digite-o lá também.</p><div class="row"><button class="b" id="leva">Copiar meu link</button></div><input type="text" id="lk" readonly hidden aria-label="Seu link"></div></div></div></section>
+<section id="v-manual" hidden><div class="sec sky pontos"><div class="w"><div class="kippu"><img src="arte/mascote.jpg" alt=""><p class="fala">Ninguém nasce senpai. Leia isto e você já entende metade das conversas.</p></div><div id="guia"></div></div></div><div class="sec"><div class="w"><div><span class="jp" lang="ja">オタク用語</span><h2>Dicionário otaku</h2></div><div class="gl" id="glos"></div></div></div></section>
+<section id="v-acesso" hidden><div class="sec sun pontos"><div class="w" id="acesso"></div></div></section>
+</main>
+<footer class="rodape"><div class="w"><p>As ilustrações são originais, criadas com ajuda de IA, e não representam a arte oficial das obras. Os títulos pertencem aos seus donos. Os alertas podem não cobrir tudo.</p><p><a href="termos.html">Termos</a>, <a href="privacidade.html">privacidade</a> e <a href="#acesso">código de acesso</a></p></div></footer>
+<p id="av" role="status"></p>
+<dialog id="d" aria-labelledby="dt"><div class="x"><button id="fecha" aria-label="Fechar">×</button></div><div id="topoD"></div><div class="dentro" id="dc"></div></dialog>
+<script src="config.js"></script><script src="dados.js"></script><script src="app.js"></script></body></html>

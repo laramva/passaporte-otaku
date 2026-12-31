@@ -1,279 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<title>Passaporte Otaku</title>
-<meta name="description" content="Descubra qual anime assistir a seguir pelo que você já ama, organize sua lista e guarde sua opinião.">
-<meta property="og:title" content="Passaporte Otaku"><meta property="og:description" content="Qual anime combina com você?">
-<meta name="theme-color" content="#6b1a2a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/^#(levar|codigo)=/.test(location.hash))location.replace('app.html'+location.hash)</script>
+<title>Passaporte Otaku: qual anime ver primeiro?</title>
+<meta name="description" content="Conte o que você ama e descubra por qual anime começar. Trilha pessoal, diário, dicionário otaku e nenhum spoiler. Comece grátis.">
+<meta property="og:title" content="Qual anime combina com você?"><meta property="og:description" content="Conte o que você ama e receba o seu primeiro anime. Grátis para começar."><meta property="og:image" content="https://laramva.github.io/passaporte-otaku/arte/compartilhar.jpg"><meta property="og:url" content="https://laramva.github.io/passaporte-otaku/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17131f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="estilo.css">
 <style>
-:root{--pink:#f4b3ab;--pale:#fbdcd5;--wine:#6b1a2a;--ink:#3d0f1a;--teal:#1f6f78;--sun:#f6cf6b;--red:#c9342b;--paper:#fffaf6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--pink);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2{line-height:1.05;font-weight:700}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:20px;line-height:1.15;font-weight:600}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--wine);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:8px}
-header strong{font-size:21px}
-nav{display:flex;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent}
-nav a[aria-current]{border-color:var(--sun);font-weight:600}
-main section[hidden]{display:none}
-#cena{display:block;width:100%;height:clamp(210px,34vw,390px)}
-.hoje{background:var(--teal);color:#fff;padding-bottom:44px}
-.bilhete{background:var(--paper);color:var(--ink);margin-top:-64px;position:relative;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);border-radius:6px;overflow:hidden;box-shadow:0 14px 0 #164f56}
-.bilhete>.arte{border-right:4px dotted var(--pink)}
-.arte svg{display:block;width:100%;height:100%;min-height:100%}
-.info{padding:clamp(18px,3vw,34px);display:grid;gap:12px;align-content:center}
-.info h1{font-size:clamp(32px,5vw,50px)}
-.meta{color:#7d4350;font-size:16px}
-.pq{background:var(--pale);padding:12px 14px;border-radius:4px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.b{min-height:46px;padding:8px 18px;border-radius:4px;border:2px solid var(--wine);background:none;font-weight:600;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
-.b.p{background:var(--red);border-color:var(--red);color:#fff}
-.b:hover{filter:brightness(.95)}
-.c{min-height:44px;padding:7px 15px;border-radius:99px;border:2px solid currentColor;background:none;font-weight:500}
-.c[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
-.claro .c[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
-.filtros{display:grid;gap:14px;padding-top:36px}
-.filtros p,.lab{font-weight:600}
-.aviso{padding:14px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
-.aviso .b{border-color:#fff}
-.bloco{padding-block:44px}
-.bloco>.wrap{display:grid;gap:20px}
-.trilha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
-.tk{width:100%;height:100%;text-align:left;border:0;padding:0;background:var(--paper);border-radius:5px;overflow:hidden;display:grid;grid-template-columns:112px minmax(0,1fr)}
-.tk:hover h3{text-decoration:underline}
-.tk .arte{min-height:150px}
-.tk>span:last-child{padding:14px 16px;display:grid;gap:5px;align-content:center}
-.tk h3{font-weight:600}.tk .txt{font-size:16px;line-height:1.4}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px}
-.cz{border:0;background:none;padding:0;text-align:left;display:grid;gap:7px;align-content:start}
-.cz .arte{aspect-ratio:3/4;border-radius:4px;overflow:hidden}.cz b{line-height:1.2;font-weight:600}.cz small{font-size:14px;color:#6b2c3a}
-.passo{background:var(--paper);padding:clamp(18px,3vw,30px);border-radius:6px;display:grid;gap:14px}
-input[type=search],input[type=text],textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--wine);border-radius:4px;background:#fff;font-size:17px}
-textarea{min-height:110px;resize:vertical}
-dialog{border:0;padding:0;width:min(760px,100%);max-width:100%;max-height:100dvh;margin:auto;background:var(--paper);color:var(--ink);border-radius:6px}
-dialog::backdrop{background:#3d0f1acc}
-#topo{height:190px;overflow:hidden}#topo svg{width:100%;height:100%;display:block}
-.dc{padding:22px clamp(16px,4vw,34px) 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.x{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}.x button{margin:10px;width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:24px;line-height:1}
-.est button{width:46px;height:46px;border:0;background:none;font-size:34px;line-height:1;color:#dba69f}.est button.on{color:var(--red)}
-.campo{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-#cartao img{display:block;width:min(300px,80%);margin:auto;border-radius:6px}
-footer{background:var(--wine);color:#fff;padding-block:26px;font-size:15px}
-@media(max-width:620px){.bilhete{grid-template-columns:1fr;margin-top:-40px}.bilhete>.arte{height:170px;border-right:0;border-bottom:4px dotted var(--pink)}nav a{padding:9px 8px}header .wrap{padding-block:8px 0}nav{width:100%;justify-content:space-between}}
+.capa{position:relative;min-height:min(760px,calc(100vh - 60px));display:grid;align-items:start;background:#3f9fe6 url(arte/capa.jpg) 72% 100%/cover;border-bottom:4px solid var(--ink)}
+.capa .w{width:100%;margin-block:0;padding-top:clamp(24px,4vw,54px)}.capa .painel{max-width:530px}
+.capa h1{font-size:clamp(34px,5vw,60px)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tres .painel{overflow:hidden}.tres .foto{height:250px;border-bottom:3px solid var(--ink);overflow:hidden}
+.res{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}.res .foto{min-height:320px;border-right:3px solid var(--ink)}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}.dois ul,.painel ul{padding-left:22px}.dois li{margin-block:7px}
+.preco{font-size:clamp(34px,5vw,52px)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}.lista div{border:3px solid var(--ink);background:#fff;padding:14px 16px}
+@media(max-width:760px){.capa{background:none;display:block;min-height:0}.capa::after{content:"";display:block;height:400px;background:url(arte/capa-celular.jpg) 50% 20%/cover;border-top:4px solid var(--ink)}.capa{background:var(--sky)}.capa .w{padding-block:22px}.tres,.dois,.res{grid-template-columns:minmax(0,1fr)}.res .foto{height:240px;min-height:0;border-right:0;border-bottom:3px solid var(--ink)}}
 </style></head><body>
-<header><div class="wrap"><strong>Passaporte Otaku</strong><nav aria-label="Principal"><a href="#hoje">Hoje</a><a href="#gosto">Meu gosto</a><a href="#diario">Diário</a><a href="#catalogo">Catálogo</a></nav></div></header>
+<header class="topo"><div class="w"><a class="marca" href="./"><img src="arte/mascote.jpg" alt=""><span>Passaporte Otaku</span></a><a class="b s" href="app.html">Abrir o app</a></div></header>
 <main>
-<section id="v-hoje">
- <svg id="cena" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estação de trem cor-de-rosa e simétrica, com um trem chegando ao entardecer"></svg>
- <div class="hoje"><div class="wrap">
-  <div class="bilhete" id="principal"></div>
-  <div class="filtros"><p>Como você está hoje?</p><div class="row" id="climas"></div><p>Quanto tempo você tem?</p><div class="row" id="tempos"></div></div>
- </div></div>
- <div class="bloco"><div class="wrap"><div id="exemplo"></div><h2>Sua trilha</h2><p>No máximo dez paradas, nesta ordem. Toque em uma para entender a escolha, marcar ou opinar.</p><ol class="trilha" id="trilha"></ol></div></div>
-</section>
-<section id="v-gosto" class="bloco claro" hidden><div class="wrap">
- <h2>Conte do que você gosta</h2><p>Não precisa entender de anime. Tudo é salvo quando você toca.</p>
- <div class="passo"><h3>O que você ama?</h3><div class="row" id="q1"></div></div>
- <div class="passo"><h3>Quais animes você já viu ou começou?</h3><p>Eles saem das sugestões. No diário, dê 5 estrelas aos preferidos: eles puxam a trilha.</p><div class="row" id="q2"></div></div>
- <div class="passo"><h3>Está de olho em algum?</h3><p>Ele ganha prioridade na trilha.</p><div class="row" id="q3"></div></div>
- <div class="passo"><h3>O que você prefere não encontrar?</h3><div class="row" id="q4"></div></div>
- <div><a class="b p" href="#hoje">Ver minha trilha</a></div>
-</div></section>
-<section id="v-diario" class="bloco claro" hidden><div class="wrap" id="listas"></div><div class="wrap" style="margin-top:36px"><div class="passo"><h3>Usar em outro aparelho</h3><p>Copie o link e abra no outro aparelho para levar seus gostos e seu diário. Quem tiver o link pode ler o que você escreveu. Repita quando quiser atualizar.</p><div class="row"><button class="b" id="leva">Copiar meu link</button></div><input type="text" id="lk" readonly hidden aria-label="Seu link"></div></div></section>
-<section id="v-catalogo" class="bloco claro" hidden><div class="wrap">
- <h2>Catálogo de iniciante</h2><label class="campo" for="busca"><span class="lab">Buscar por nome</span><input type="search" id="busca" autocomplete="off"></label>
- <div class="row" id="gen"></div><div class="grade" id="grade"></div>
-</div></section>
+<div class="capa"><div class="w"><div class="painel dentro"><span class="jp" lang="ja">アニメ入門</span><h1>Qual anime eu vejo primeiro?</h1><p>Você quer entrar nesse mundo, abre o streaming, vê mil opções e fecha sem assistir nada. Conte o que você já ama e receba <b>um</b> anime para hoje, com o motivo.</p><div class="row"><a class="b p" href="app.html#gosto">Descobrir o meu, grátis</a></div><p class="meta">Sem cadastro. Leva uns dois minutos.</p></div></div></div>
+<section class="sec sun pontos"><div class="w"><h2>Teste agora: toque em algo que você ama</h2><div class="row" id="mini"></div><div class="painel res" id="res" aria-live="polite"></div></div></section>
+<section class="sec"><div class="w"><h2>De perdido no catálogo a senpai</h2><div class="tres">
+<div class="painel"><div class="foto"><img class="art" src="arte/estacao.jpg" alt=""></div><div class="dentro"><h3>Diga do que você gosta</h3><p>Filmes, séries, bandas, os animes que passavam na TV. Também dá para dizer o que você prefere não encontrar.</p></div></div>
+<div class="painel"><div class="foto"><img class="art" src="arte/girassol.jpg" alt="" loading="lazy"></div><div class="dentro"><h3>Receba uma parada por vez</h3><p>Cada anime vem com o motivo da escolha, os alertas de conteúdo e até qual episódio dar uma chance antes de largar.</p></div></div>
+<div class="painel"><div class="foto"><img class="art" src="arte/varanda.jpg" alt="" loading="lazy"></div><div class="dentro"><h3>Registre a sua jornada</h3><p>Dê nota, escreva o que achou e transforme sua opinião num cartão bonito para os stories. Vá de turista a lenda.</p></div></div></div></div></section>
+<section class="sec sky pontos"><div class="w"><div class="kippu"><img src="arte/mascote.jpg" alt="Kippu, o panda-vermelho maquinista"><p class="fala">“Isekai”? “Filler”? “Nakama”? Relaxa. O app tem um dicionário otaku e um guia sem julgamento, os dois grátis.</p></div></div></section>
+<section class="sec" id="passaporte"><div class="w"><h2>Grátis para começar, seu para sempre se quiser tudo</h2><div class="dois">
+<div class="painel dentro"><h3>Grátis</h3><ul><li>Seu anime de hoje e as 3 primeiras paradas da trilha</li><li>Catálogo com 37 animes</li><li>Listas, notas e níveis</li><li>3 opiniões escritas</li><li>Dicionário otaku e guia do iniciante</li></ul><p class="tit preco">R$ 0</p><div><a class="b" href="app.html#gosto">Começar grátis</a></div></div>
+<div class="painel dentro sun"><h3>Passaporte completo</h3><ul><li>Trilha pessoal com as 10 paradas</li><li>Todos os 100 animes, com motivo, alertas e ponto de desistência</li><li>12 trilhas prontas</li><li>Opiniões sem limite</li><li>10 carimbos para conquistar</li></ul><p class="tit preco">R$ <span id="pr"></span></p><p>Pagamento único, sem mensalidade.</p><div id="buy"></div></div></div>
+<h3>As trilhas do Passaporte</h3><div class="lista" id="tl"></div></div></section>
+<section class="sec pale pontos"><div class="w"><h2>Antes de embarcar</h2><div>
+<details><summary>Dá para assistir aos animes aqui?</summary><p>Não. O Passaporte é um guia: ajuda a escolher, organizar e registrar. Cada anime tem um botão que busca onde ele está disponível no Brasil.</p></details>
+<details><summary>Nunca vi anime nenhum. Serve para mim?</summary><p>Foi feito para você. As sugestões partem dos filmes e séries que você já conhece, e os termos estão explicados.</p></details>
+<details><summary>Funciona em qual aparelho?</summary><p>Em qualquer navegador atual, no celular, tablet ou computador. Dá para colocar na tela inicial e usar como app.</p></details>
+<details><summary>Meus dados sincronizam sozinhos?</summary><p>Ainda não. Tudo fica guardado no seu aparelho, e um link leva seus gostos e seu diário para outro. Se você limpar os dados do navegador, o diário some, então guarde esse link de vez em quando.</p></details>
+<details><summary>Vou pagar todo mês?</summary><p>Não. É um pagamento só pelo Passaporte descrito nesta página.</p></details>
+<details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta, sem precisar explicar.</p></details></div></div></section>
 </main>
-<footer><div class="wrap"><p>Protótipo. As ilustrações são originais e não representam a arte oficial das obras. Os alertas de conteúdo podem não cobrir tudo.</p><p id="salvo" role="status"></p></div></footer>
-<dialog id="d" aria-labelledby="dt"><div class="x"><button id="fecha" aria-label="Fechar">×</button></div><div id="topo"></div><div class="dc" id="dc"></div></dialog>
-<script>{
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// --- gostos: cada um vira um conjunto de pesos ---
-const S={
-wes:['Wes Anderson','est3 hum2 mel1 ave1'],her:['Her','fut2 mel3 rom2'],wild:['Onde Vivem os Monstros','fan2 mel2 ave2 aco1'],hora:['Hora de Aventura','ave3 sur2 hum2 fan2'],
-bebop:['Cowboy Bebop','jaz3 fut2 mel2 act2 ave1'],akira:['Akira','fut3 act2 sur2 est1'],ghibli:['Studio Ghibli','fan3 aco3 ave2'],cyber:['Cyberpunk','fut3 act1 mis1 mel1'],
-demon:['Demon Slayer','act3 fan2'],danda:['Dandadan','sur2 act2 hum2 rom1'],naruto:['Naruto','act2 ave2 hum1'],
-black:['Black Mirror','fut3 mis2 sur1'],bad:['Breaking Bad','mis3 act1'],inter:['Interestelar','fut3 mel2 ave1'],potter:['Harry Potter','fan3 ave2 mis1'],stranger:['Stranger Things','mis2 ave2 sur1 act1'],amelie:['Amélie Poulain','est3 rom2 hum1 aco1'],brook:['Brooklyn 99','hum3 aco1'],orgulho:['Orgulho e Preconceito','rom3 mel1'],esporte:['Filmes de esporte','esp3 mel1']};
-const TG={est:'visual cheio de personalidade',fut:'futuro e tecnologia',mel:'melancolia bonita',aco:'aconchego',sur:'estranheza boa',act:'ação',hum:'humor',mis:'mistério',ave:'aventura',rom:'afeto e romance',fan:'fantasia',jaz:'música e estilo',esp:'esporte'};
-const AL={gore:'Violência gráfica',sexo:'Nudez ou conteúdo sexual',abuso:'Violência sexual',suic:'Suicídio',terror:'Terror'};
-const CL={'':['Tanto faz',''],rir:['Quero rir','hum'],emo:['Quero me emocionar','mel rom'],adr:['Quero adrenalina','act'],aco:['Quero aconchego','aco'],pirar:['Quero algo estranho','sur']};
-const TP={'':'Tanto faz',filme:'Só uma noite',curta:'Uma semana',longa:'Quero me apegar'};
-// id, nome, ano, tipo (f=filme, s=série), minutos do filme ou episódios, tags, alertas, desenho, cores, sinopse, teste, porquês
-const A=[
-['champloo','Samurai Champloo',2004,'s',26,'jaz3 act3 ave3 hum2 mel1 est2','gore sexo abuso','sol','#e9a13b #c9342b #3a1420 #fff1d0','Uma garota convence dois espadachins que se odeiam a procurar com ela o samurai que cheira a girassóis. O Japão antigo ganha batida de hip-hop.','Veja 3 episódios. O trio funciona rápido ou não funciona.',{bebop:'É do mesmo diretor de Cowboy Bebop, Shinichiro Watanabe. Troca o jazz por hip-hop e mantém o grupo de perdidos na estrada.',demon:'Tem ótimas lutas de espada, com muito mais malícia e humor.'}],
-['tatami','The Tatami Galaxy',2010,'s',11,'est3 hum2 mel2 sur3 rom2','sexo','predio','#f6cf6b #1f6f78 #3d0f1a #ef6f5e','Um universitário revive a faculdade várias vezes, sempre escolhendo um clube diferente e sempre achando que errou.','Veja 2 episódios. A fala é rápida: pause sem vergonha.',{wes:'Tem cores chapadas, enquadramentos precisos e um narrador neurótico. É provavelmente o mais próximo do espírito de Wes Anderson aqui.',her:'Fala de solidão e das vidas que a gente imagina em vez de viver.'}],
-['edge','Cyberpunk: Mercenários',2022,'s',10,'fut3 act3 mel2 rom2 est2','gore sexo','cidade','#f7e04b #e5397f #1b1238 #35c4c8','Um garoto pobre instala um implante militar e entra para um grupo de foras da lei em uma cidade que devora gente.','Veja 3 episódios. O terceiro mostra o rumo da história.',{cyber:'É cyberpunk puro: neon, implantes e corporações. A história fecha em dez episódios.',akira:'Tem a mesma mistura de juventude, velocidade e corpo fora de controle.',bebop:'Também é sobre gente à margem que vira família sabendo que pode acabar mal.'}],
-['jjk','Jujutsu Kaisen',2020,'s',24,'act3 fan2 hum1 sur1 mis1','gore terror','punho','#3a55a5 #15183a #0b0d22 #e8452c','Um estudante engole um objeto amaldiçoado e passa a dividir o corpo com uma maldição poderosa. A saída é aprender a caçar outras. (Episódios da 1ª temporada.)','Veja 4 episódios. Se as lutas não te animarem, pode largar.',{demon:'Também é caça a criaturas com lutas muito bem animadas, em um tom mais sombrio e urbano.',naruto:'Segue o trio de alunos com um professor excêntrico, mas com ritmo mais rápido.',danda:'Mistura maldições, humor e pancadaria sobrenatural.'}],
-['eizouken','Keep Your Hands Off Eizouken!',2020,'s',12,'est3 hum3 aco2 ave2 fan1','','aviao','#7fc6c3 #f6cf6b #234a5a #e5604d','Três colegas de escola fundam um clube para fazer o próprio anime, e os rascunhos delas ganham vida.','Veja 1 episódio. A cena da máquina voadora já responde.',{wes:'Tem mundos em miniatura, mapas, engenhocas e amor pelo trabalho artesanal.',ghibli:'Celebra máquinas voadoras e a imaginação com o mesmo encanto.',hora:'A imaginação das personagens transforma qualquer canto em aventura.'}],
-['mob','Mob Psycho 100',2016,'s',37,'sur3 hum3 act3 mel1 est2 aco1','','olho','#8d6cc0 #35c4c8 #241540 #f6cf6b','Um garoto com poderes enormes só quer ser uma pessoa melhor. O chefe dele é um vidente charlatão. (Total de 3 temporadas.)','Veja 3 episódios. O humor chega antes da emoção.',{hora:'É bizarro e engraçado, e quando você percebe está falando de crescer.',danda:'Também tem espíritos, psíquicos e adolescentes sem jeito.',akira:'Traz poder psíquico fora de controle, desta vez com ternura.'}],
-['mushishi','Mushishi',2005,'s',26,'mel3 fan3 aco2 mis2 est1','','folha','#a9c79a #3e7a63 #17352f #fff1d0','Um viajante ajuda pessoas afetadas por seres quase invisíveis. Cada episódio é um conto completo.','Veja 2 episódios, à noite e sem celular.',{wild:'As criaturas são estranhas e nunca simplesmente más, e há uma tristeza calma no ar.',ghibli:'Lembra o respeito pela natureza de Princesa Mononoke.'}],
-['dungeon','Delicious in Dungeon',2024,'s',24,'fan3 hum3 ave3 aco2','gore','panela','#e98a3a #7a2f25 #2f1420 #f6cf6b','Para salvar a irmã do líder, um grupo sem dinheiro atravessa uma masmorra cozinhando os monstros do caminho.','Veja 3 episódios. O começo é culinário; a trama cresce.',{hora:'É masmorra, amizade, comida e criatura esquisita: quase um primo de Hora de Aventura.',ghibli:'A comida é desenhada com aquele carinho que dá fome.'}],
-['frieren','Frieren e a Jornada para o Além',2023,'s',28,'fan3 mel3 ave2 aco2 act1','gore','lua','#7fa9cf #f4dfe0 #2b3b66 #f6cf6b','Depois de salvar o mundo, uma elfa que vive séculos percebe que mal conheceu os amigos humanos. (Episódios da 1ª temporada.)','Veja 2 episódios. O ritmo é sempre calmo.',{her:'Também é sobre alguém que vive o tempo de outro jeito e aprende tarde o que é amar.',ghibli:'Tem magia cotidiana, paisagens e silêncio.'}],
-['gits','O Fantasma do Futuro',1995,'f',83,'fut3 mel2 act2 mis2 est2','gore sexo','cidade','#4c8f8b #a8d0b0 #0e2a30 #e8743b','Uma policial de corpo artificial caça um hacker que invade mentes e começa a duvidar do que ela mesma é.','É filme: dê 30 minutos.',{cyber:'É uma das obras que definiram o visual cyberpunk.',akira:'É o passo natural depois de Akira, mais frio e filosófico.',her:'Pergunta o que é uma consciência, como Her, pelo lado do corpo.'}],
-['paprika','Paprika',2006,'f',90,'sur3 fut2 mis2 est3','sexo abuso terror','olho','#ef5d4e #f6cf6b #46153d #35a6b0','Um aparelho que permite entrar nos sonhos é roubado, e os sonhos começam a vazar para a cidade.','É filme: o desfile de sonhos já diz se é para você.',{akira:'É um espetáculo de animação que também termina com a cidade em delírio.',wes:'Cada quadro é cheio de detalhe, só que aqui a simetria desmorona.'}],
-['godfathers','Tokyo Godfathers',2003,'f',92,'hum2 mel2 aco2 ave1 rom1','suic','neve','#7f9fc4 #eef3f7 #26335a #e5604d','Três pessoas sem teto encontram um bebê no lixo na noite de Natal e saem para achar os pais.','É filme: em 20 minutos você já está com eles.',{wes:'Uma família improvável, coincidências absurdas e humor com dor por baixo.',bebop:'Também é sobre gente quebrada que vira família sem admitir.'}],
-['lain','Serial Experiments Lain',1998,'s',13,'fut3 sur3 mel3 mis3','suic terror','fios','#b9a4c9 #5d3b72 #1d1030 #e8452c','Uma menina tímida recebe um e-mail de uma colega morta e mergulha em uma rede que se mistura à realidade.','Veja 3 episódios. É confuso de propósito e não acelera.',{her:'Fala de solidão e conexão digital quinze anos antes de Her.',cyber:'É cyberpunk íntimo, dentro de um quarto cheio de cabos.'}],
-['eve','Time of Eve',2010,'f',106,'fut3 mel2 aco3 rom1','','xicara','#d99a6c #f7e3c0 #4a2430 #2f8d92','Um estudante descobre um café onde é proibido perguntar quem é humano e quem é androide. (Versão em filme.)','É filme: as primeiras conversas no café bastam.',{her:'É a sugestão mais próxima de Her: afeto entre pessoas e máquinas, sem vilão.',cyber:'Mostra um futuro de androides pelo lado doméstico e gentil.'}],
-['dandy','Space Dandy',2014,'s',26,'hum3 jaz2 fut2 sur3 est2 ave2','sexo','foguete','#ef79a5 #35b5bd #2a1546 #f6cf6b','Um caçador de alienígenas topetudo e incompetente vive uma aventura diferente por episódio.','Comece pelo 1 e, se ficar em dúvida, pule para o 5.',{bebop:'Watanabe, de Cowboy Bebop, volta ao espaço para fazer piada. É o lado bobo da mesma ideia.',hora:'Vale tudo a cada episódio, inclusive mudar o estilo do desenho.'}],
-['oddtaxi','Odd Taxi',2021,'s',13,'mis3 hum2 mel2 jaz1 est1','gore','taxi','#2f7f86 #f6cf6b #122b3a #e5604d','Um taxista morsa e rabugento conversa com passageiros que, aos poucos, se ligam ao sumiço de uma garota.','Veja 3 episódios e preste atenção nas conversas.',{wes:'Tem elenco grande, diálogo seco e tudo se encaixando no fim.',bebop:'Traz o clima noturno e um protagonista cansado do mundo.',bad:'É um quebra-cabeça de crimes em que cada detalhe volta.'}],
-['pingpong','Ping Pong the Animation',2014,'s',11,'esp3 est3 mel2 act1','','raquete','#e8452c #f7e9d0 #2b1a2e #2f8d92','Dois amigos de infância, um exibido e outro que não sorri, crescem em torno da mesa de pingue-pongue.','Veja 2 episódios. O traço estranha antes de conquistar.',{wes:'Tem estilo assumido e personagens melancólicos levados muito a sério.',esporte:'É um dos melhores retratos de talento e fracasso no esporte.'}],
-['kings','Ranking of Kings',2021,'s',23,'fan3 ave2 mel2 aco2 act2','gore','castelo','#7dbde0 #f7e3a0 #2d3a6b #e5604d','Um príncipe surdo e sem força quer ser um grande rei e encontra um amigo em forma de sombra.','Veja 2 episódios. O segundo costuma derrubar todo mundo.',{wild:'Uma criança incompreendida encontra uma criatura que a entende.',hora:'Parece livro infantil e esconde coisas bem mais fundas.'}],
-['violet','Violet Evergarden',2018,'s',13,'mel3 rom2 est2 aco1','gore','carta','#5f86b8 #f7dfcf #2a2f5a #c9342b','Uma ex-soldado escreve cartas para outras pessoas enquanto tenta entender o que é amar.','Veja até o 3. Se não tocar você, tudo bem.',{her:'Escrever cartas de amor pelos outros é também o trabalho do protagonista de Her.',wes:'Tem selos, uniformes e uma Europa inventada, com muito capricho.'}],
-['noite','The Night Is Short, Walk on Girl',2017,'f',92,'est3 hum3 sur3 rom2 ave1','sexo','lua','#ef6f5e #f6cf6b #4a1033 #35a6b0','Uma garota atravessa uma única noite de bares, sebos e teatro enquanto um colega tenta esbarrar com ela.','É filme: em 15 minutos você sabe.',{wes:'É uma comédia de cores chapadas, dividida em episódios e cheia de excêntricos.',amelie:'Uma moça curiosa muda a noite de todos que encontra.'}],
-['nome','Your Name',2016,'f',106,'rom3 fan2 mel2 aco1','','cometa','#6b6fc0 #f2a7c0 #1f1f54 #f6cf6b','Uma menina do interior e um garoto de Tóquio acordam um no corpo do outro.','É filme: a virada vem no meio.',{her:'É um amor entre duas pessoas que não conseguem se tocar.',ghibli:'Tem encanto popular e um toque de magia japonesa.'}],
-['voz','A Voz do Silêncio',2016,'f',130,'mel3 rom2','suic','ponte','#8cc0d8 #f6c6cf #2d3f66 #e5604d','Um rapaz procura a colega surda que atormentou na infância para tentar reparar o que fez.','É filme: escolha um dia em que você esteja bem.',{her:'É sobre como é difícil escutar alguém de verdade.'}],
-['fma','Fullmetal Alchemist: Brotherhood',2009,'s',64,'ave3 act3 fan2 mis2 mel2 hum1','gore','engrenagem','#c9342b #f6cf6b #2b1420 #e8e0d5','Dois irmãos quebram a lei da alquimia para trazer a mãe de volta e pagam com o próprio corpo.','Veja 4 episódios. É longo, mas tem fim.',{naruto:'Tem jornada, irmandade e poderes, com uma história planejada até o fim.',potter:'Tem um sistema de magia com regras e uma conspiração enorme.'}],
-['chainsaw','Chainsaw Man',2022,'s',12,'act3 sur2 hum1 mel1','gore sexo terror','punho','#ef6a2c #7a1a1f #240a12 #f6cf6b','Um rapaz endividado se funde ao seu cachorro-demônio e vira caçador do governo.','Veja 3 episódios. É cru do início ao fim.',{danda:'É o lado sangrento e triste dessa mesma energia caótica.',demon:'Também caça demônios, mas não há nada de heroico aqui.'}],
-['psycho','Psycho-Pass',2012,'s',22,'fut3 mis3 act2','gore abuso','olho','#2f8d92 #9fe0d5 #0c2430 #e8452c','No futuro, um sistema mede a chance de você cometer um crime. Uma policial novata começa a duvidar dele.','Veja 3 episódios. Conta com cenas pesadas.',{cyber:'É um policial em uma cidade que lê a sua mente.',black:'É a premissa de um bom Black Mirror com tempo para crescer.'}],
-['planetes','Planetes',2003,'s',26,'fut3 mel2 rom1 hum1 aco1','','foguete','#31457a #dfe7ef #101a3a #f08a4b','Em 2075, uma equipe mal paga recolhe lixo espacial e tenta não perder os próprios sonhos.','Veja 4 episódios. Começa leve e fica profundo.',{bebop:'Gente comum, trabalho e contas a pagar no espaço, sem nenhum glamour.',inter:'É espaço realista com dilemas bem humanos.'}],
-['natsume','Natsume Yuujinchou',2008,'s',13,'aco3 fan3 mel2','','gato','#f2c879 #fff4df #5a3a2f #7fae7a','Um órfão que vê espíritos herda um livro com os nomes deles e resolve devolvê-los, com um gato rabugento. (Episódios da 1ª temporada.)','Veja 2 episódios em um dia ruim.',{ghibli:'Os espíritos lembram os de Chihiro, em doses pequenas e calmas.',wild:'Um menino sozinho aprende a conviver com criaturas enormes.'}],
-['sonny','Sonny Boy',2021,'s',12,'sur3 mel3 fan1 mis2 est3','','fios','#f2674f #7fc6c3 #22203f #f7e3a0','Uma escola inteira vai parar no vazio, e alguns alunos ganham poderes sem nenhuma explicação.','Veja 3 episódios. Ele não vai explicar mais que isso.',{wild:'É crescer visto como ilha estranha, sem adultos.',wes:'Usa cores chapadas e silêncio, com trilha indie.'}],
-['spy','Spy x Family',2022,'s',25,'hum3 aco3 act1 rom1','','predio','#8fc4a4 #f7dfcf #32454f #d94f5c','Um espião, uma assassina e uma menina telepata fingem ser uma família, cada um com seu segredo. (Episódios da 1ª temporada.)','Veja 2 episódios. É leve do começo ao fim.',{wes:'Uma família de mentira, figurino impecável e um país inventado.',brook:'É comédia de grupo, com carinho entre todos.'}],
-['death','Death Note',2006,'s',37,'mis3 act1','suic','caderno','#4a4a55 #d9d3cf #111118 #c9342b','Um aluno brilhante acha um caderno que mata quem tem o nome escrito nele. Um detetive vai atrás.','Veja 3 episódios. O duelo começa no segundo.',{bad:'Uma pessoa inteligente se convence de que está certa e vai ficando assustadora.',black:'Parte de uma única regra e leva tudo ao extremo.'}],
-['millennium','Millennium Actress',2001,'f',87,'mel2 rom2 sur2 est2','','cometa','#e58aa0 #f7e3c0 #4a1f3f #2f8d92','Uma atriz aposentada conta a vida, e as lembranças se misturam aos filmes que ela fez.','É filme: entre na brincadeira das trocas de cena.',{wes:'É uma carta de amor ao cinema, com uma história dentro da outra.',her:'É sobre amar a ideia de alguém.'}],
-['bebop','Cowboy Bebop',1998,'s',26,'jaz3 fut2 mel2 act2 ave1 est2','gore','foguete','#c9342b #f6cf6b #1c2247 #35a6b0','Caçadores de recompensa sem dinheiro cruzam o espaço tentando fugir do passado, ao som de jazz.','Veja até o 5.',{inter:'É espaço com solidão e boa música.'}],
-['akira','Akira',1988,'f',124,'fut3 act2 sur2 est2','gore abuso terror','cidade','#c9342b #f08a4b #1a0d1c #35c4c8','Em uma Tóquio reconstruída, um motoqueiro ganha poderes que ninguém consegue conter.','É filme: a abertura de moto já vende.',{cyber:'É um pilar do cyberpunk japonês.'}],
-['demon','Demon Slayer',2019,'s',26,'act3 fan2 mel1','gore','sol','#2f8d92 #17414f #10202b #e8452c','Um garoto vira caçador de demônios para curar a irmã transformada. (Episódios da 1ª temporada.)','Veja 4 episódios.',{potter:'Tem treino, provas e um mundo escondido.'}],
-['danda','Dandadan',2024,'s',12,'sur3 act2 hum3 rom2','abuso sexo','olho','#35c4c8 #ef5da8 #24143f #f6cf6b','Ela acredita em fantasmas, ele em alienígenas. Os dois estão certos. (Episódios da 1ª temporada.)','Veja 2 episódios. O primeiro tem uma cena de assédio.',{stranger:'Adolescentes contra o inexplicável, no volume máximo.'}],
-['naruto','Naruto',2002,'s',220,'act2 ave3 hum2 mel1','','folha','#f08a4b #f6cf6b #30304f #2f6fae','Um menino rejeitado pela vila quer virar o líder dela.','Veja até o fim do arco da ponte, no 19.',{potter:'Tem escola, amizade e um menino marcado desde bebê.'}],
-['chihiro','A Viagem de Chihiro',2001,'f',125,'fan3 aco2 ave2 mel1 est2','','trem','#c9342b #7fc6c3 #2a1a3f #f6cf6b','Uma menina precisa trabalhar em uma casa de banhos de espíritos para salvar os pais.','É filme: vá até a chegada dos hóspedes.',{potter:'É entrar em um mundo mágico com regras próprias.',wes:'A casa de banhos é um grande hotel cheio de excêntricos.',wild:'Uma criança em um mundo de criaturas, aprendendo a voltar.'}]
-].map(a=>{const[id,n,ano,t,q,tg,al,m,c,s,te,p]=a;return{id,n,ano,t,q,tg:vec(tg),al:al?al.split(' '):[],m,c:c.split(' '),s,te,p}});
-const by=Object.fromEntries(A.map(a=>[a.id,a]));
-function vec(s){const o={};s.split(' ').forEach(x=>o[x.slice(0,3)]=+x[3]);return o}
-const dur=a=>a.t=='f'?`Filme, ${a.q} min`:`Série, ${a.q} episódios`;
-// --- ilustrações originais ---
-function arte(a,larga){const[b,m,k,x]=a.c,r=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`,o=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const jan=(x0,y0,nx,ny,dx,dy,w,h)=>{let s='';for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)s+=r(x0+i*dx,y0+j*dy,w,h,(i*3+j*5+ny)%4?x:m);return s};
-const chao=p('M-300 330Q150 280 600 330V400H-300Z',k);
-const D={
-sol:()=>o(150,190,95,m)+p('M-300 300Q0 230 150 290T600 270V400H-300Z',k)+l('M92 318L214 92',x,9)+l('M112 262l30 16',x,9)+l('M208 318L86 92',x,9)+l('M188 262l-30 16',x,9),
-predio:()=>r(60,90,180,310,m)+p('M45 90L150 30L255 90Z',k)+jan(82,115,4,5,38,48,22,30)+r(132,345,36,55,k)+o(150,68,10,x),
-cidade:()=>o(150,140,72,m)+r(-60,210,70,190,k)+r(20,150,62,250,k)+r(94,215,50,185,k)+r(156,110,66,290,k)+r(234,185,80,215,k)+r(330,140,80,260,k)+jan(32,170,2,6,24,32,12,14)+jan(168,130,2,8,26,30,14,12)+jan(248,205,2,5,26,34,14,14)+jan(104,235,2,4,20,36,9,16),
-punho:()=>[0,45,90,135,180,225,270,315].map(g=>p('M150 200L130 -90L170 -90Z',m,`transform="rotate(${g} 150 200)"`)).join('')+p('M95 190q0-26 22-26q6-16 24-12q10-12 26-2q20-6 26 14q18 4 16 28l-6 52q-6 34-40 34h-30q-34 0-38-40Z',x)+l('M118 170v36M144 160v42M170 162v40',k,7)+r(118,276,72,130,k),
-aviao:()=>o(230,90,38,m)+p('M-300 330Q0 270 150 330T600 310V400H-300Z',k)+p('M40 200L150 150L262 196L150 232Z',m)+p('M70 200H232L196 240H104Z',x)+o(150,196,24,k)+l('M30 160H104M196 160h74',k,8)+l('M150 240v42',k,7),
-olho:()=>[150,118,88].map((q,i)=>o(150,200,q,[m,b,x][i])).join('')+p('M34 200Q150 90 266 200Q150 310 34 200Z','#fff')+o(150,200,50,m)+o(150,200,25,k)+o(164,184,9,'#fff'),
-folha:()=>o(150,170,105,m)+p('M150 60C240 130 230 240 150 300C70 240 60 130 150 60Z',k)+l('M150 90V360M150 160l42-30M150 160l-42-30M150 215l46-32M150 215l-46-32',x,6)+o(62,110,8,x)+o(246,90,11,x)+o(236,300,7,x)+o(50,280,10,x),
-panela:()=>chao+l('M110 130q-20-24 0-46t0-44M150 124q-20-24 0-46t0-44M190 130q-20-24 0-46t0-44',x,8)+p('M58 180H242V250Q242 312 150 312T58 250Z',m)+r(46,166,208,20,k)+l('M58 210H26M242 210h32',k,12)+p('M96 330L150 290L204 330Z',x),
-lua:()=>o(150,130,82,m)+o(180,112,66,b)+[[50,60],[250,190],[70,230],[240,50],[30,150]].map(q=>o(...q,5,x)).join('')+p('M-300 350L20 260L100 320L190 230L330 340L600 260V400H-300Z',k)+r(140,248,7,56,x)+o(143,242,10,x),
-neve:()=>r(40,150,80,250,k)+r(180,120,80,280,k)+jan(54,170,2,4,32,44,18,24)+jan(194,142,2,5,32,44,18,24)+p('M-300 350Q150 300 600 350V400H-300Z',m)+[[30,60],[90,100],[150,50],[210,80],[270,40],[150,170],[145,250],[280,200],[20,220]].map(q=>o(...q,7,m)).join('')+o(150,320,16,x)+r(136,322,28,24,x),
-fios:()=>[-80,20,90,190,280,380].map((q,i)=>l(`M${q} -10Q${q+60} 120 150 200T${300-q} 410`,i%2?m:k,8)).join('')+r(80,140,140,110,k,'rx="10"')+r(94,154,112,82,x)+o(150,190,18,k)+r(126,212,48,24,k)+r(120,250,60,18,k),
-xicara:()=>r(-300,290,900,110,k)+l('M130 130q-18-22 0-42t0-40M170 130q-18-22 0-42t0-40',m,8)+p('M75 160H215V220Q215 285 145 285T75 220Z',m)+l('M215 180q44 0 34 34t-44 28',m,14)+r(50,285,195,12,x)+o(145,215,20,x),
-foguete:()=>o(235,95,46,m)+l('M178 118Q240 80 296 72',x,8)+[[40,60],[90,130],[60,260],[250,260],[270,330]].map(q=>o(...q,5,'#fff')).join('')+`<g transform="rotate(25 150 220)">`+p('M150 90Q206 150 194 280H106Q94 150 150 90Z',x)+p('M106 220L66 300L108 286ZM194 220L234 300L192 286Z',m)+o(150,190,23,k)+p('M122 286L150 370L178 286Z','#fff')+`</g>`,
-taxi:()=>o(150,110,60,m)+r(-300,300,900,100,k)+p('M40 230L78 170H210L250 230H280V300H22V230Z',x)+p('M92 184H140V226H66ZM154 184H202L230 226H154Z',k)+r(122,148,52,20,m)+o(82,302,27,'#fff')+o(82,302,14,k)+o(222,302,27,'#fff')+o(222,302,14,k)+[0,1,2,3,4,5,6].map(i=>r(-140+i*96,358,52,8,m)).join(''),
-raquete:()=>p('M-300 260L600 180V400H-300Z',x)+p('M-300 290L600 210V218L-300 298Z','#fff')+`<g transform="rotate(35 150 200)">`+o(150,150,82,k)+r(134,220,32,110,m)+r(92,204,116,12,m)+`</g>`+o(248,80,20,'#fff'),
-castelo:()=>o(230,90,40,m)+p('M-300 330Q150 250 600 330V400H-300Z',k)+r(90,180,120,150,m)+r(60,140,46,190,m)+r(194,140,46,190,m)+p('M52 140L83 80L114 140ZM186 140L217 80L248 140ZM100 180L150 110L200 180Z',x)+p('M130 330V280Q150 250 170 280V330Z',k)+r(76,170,14,24,k)+r(210,170,14,24,k),
-carta:()=>o(150,190,125,m)+`<g transform="rotate(-6 150 200)">`+r(45,130,210,145,'#fff')+l('M45 130L150 215L255 130',k,6)+l('M45 275L118 195M255 275L182 195',k,4)+o(150,216,24,x)+`</g>`+r(206,60,46,56,x)+r(212,66,34,44,k),
-cometa:()=>p('M230 70L-300 330L-300 150Z',m)+p('M230 70L-300 240L-300 190Z',x)+o(230,70,22,'#fff')+[[40,60],[110,40],[270,160],[180,190]].map(q=>o(...q,5,'#fff')).join('')+p('M-300 340Q50 260 150 320T600 290V400H-300Z',k)+o(120,300,9,x)+r(113,308,14,28,x)+o(180,302,9,m)+r(173,310,14,28,m),
-ponte:()=>o(150,120,55,x)+r(-300,290,900,110,m)+p('M-300 220H600V244H-300Z',k)+l('M-20 240Q75 130 150 240T320 240',k,9)+l('M20 220V175M75 220V160M225 220V160M280 220V175',k,6)+[310,335,360].map((y,i)=>r(110-i*14,y,80+i*28,7,x)).join(''),
-engrenagem:()=>[0,45,90,135].map(g=>r(126,70,48,260,m,`transform="rotate(${g} 150 200)"`)).join('')+o(150,200,100,m)+o(150,200,72,k)+l('M150 136L205 232H95Z',x,7)+l('M150 264L95 168H205Z',x,7)+o(150,200,14,x),
-caderno:()=>o(150,190,125,m)+`<g transform="rotate(-8 150 200)">`+r(76,90,150,215,k)+r(76,90,22,215,x)+r(118,126,86,8,m)+r(118,146,60,8,m)+`</g>`+l('M232 90L176 250',x,10),
-gato:()=>o(236,90,40,m)+chao+p('M70 320Q50 170 100 160L96 112L132 142H168L204 112L200 160Q250 170 230 320Z',m)+p('M96 112L132 142L102 160ZM204 112L168 142L198 160Z',x)+l('M112 188q12-14 24 0M164 188q12-14 24 0',k,6)+p('M142 204H158L150 214Z',k)+o(150,250,14,x)+l('M110 232H190',k,8),
-trem:()=>o(150,110,60,x)+r(-300,290,900,110,m)+r(-300,180,480,100,k)+p('M180 180Q250 184 262 280H180Z',k)+[-240,-170,-100,-30,40,110].map(q=>r(q,202,48,36,x)).join('')+p('M196 202Q226 206 234 238H196Z',x)+r(-300,284,900,8,'#fff')+[320,350].map(y=>r(60,y,180,6,'#fff')).join('')};
-return `<svg viewBox="${larga?'-150 80 600 230':'0 0 300 400'}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${r(-300,0,900,400,b)}${D[a.m]()}</svg>`}
-// --- cena da estação, espelhada no centro ---
-{const h=(x,y,w,q)=>`<rect x="${x}" y="${y}" width="${w}" height="${q}"`,arco=(x,y,w,q,f)=>`<path d="M${x} ${y+q}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+q}Z" fill="${f}"/>`;
-const lado=[300,376,452].map(x=>arco(x,205,50,95,'#6b1a2a')+arco(x+6,212,38,88,'#f6cf6b')+h(x+22,212,5,88)+' fill="#6b1a2a"/>').join('')+h(280,180,250,12)+' fill="#fffaf6"/>'+[60,130,200].map((x,i)=>h(x,[150,90,170][i],54,250)+' fill="#d98893"/>'+[0,1,2,3].map(j=>h(x+12,[165,105,185][i]+j*34,10,16)+' fill="#f6cf6b"/>'+h(x+32,[165,105,185][i]+j*34,10,16)+' fill="#fbdcd5"/>').join('')).join('')+'<path d="M-20 320Q20 180 70 320ZM225 330Q250 220 285 330Z" fill="#1f6f78"/>';
-$('cena').innerHTML=`<defs><linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#ef8f86"/><stop offset="1" stop-color="#fbdcb8"/></linearGradient><g id="ld"><rect x="280" y="180" width="250" height="160" fill="#e8737a"/>${lado}</g></defs><rect x="-900" width="3000" height="400" fill="url(#ceu)"/><circle cx="600" cy="120" r="112" fill="#fff1cf"/><path d="M-900 300L120 170L330 270L600 150L870 270L1080 170L2100 300V400H-900Z" fill="#e39a98"/>
-<use href="#ld"/><use href="#ld" transform="translate(1200)scale(-1 1)"/>
-<path d="M500 340V130H700V340Z" fill="#f4a6a4"/><path d="M640 130H700V340H640Z" fill="#e8898c"/><path d="M484 130L600 48L716 130Z" fill="#6b1a2a"/><rect x="484" y="126" width="232" height="12" fill="#fffaf6"/><path d="M600 10V50" stroke="#6b1a2a" stroke-width="5"/><path d="M602 12H640L630 23L640 34H602Z" fill="#c9342b"/>
-<circle cx="600" cy="172" r="27" fill="#6b1a2a"/><circle cx="600" cy="172" r="21" fill="#fffaf6"/><path d="M600 158V172L610 178" fill="none" stroke="#6b1a2a" stroke-width="4" stroke-linecap="round"/>
-${arco(530,212,140,100,'#6b1a2a')}${arco(541,223,118,89,'#1f6f78')}
-<rect x="556" y="240" width="88" height="80" rx="12" fill="#f6cf6b"/><rect x="566" y="250" width="68" height="28" rx="4" fill="#3d0f1a"/><rect x="556" y="284" width="88" height="7" fill="#c9342b"/><circle cx="571" cy="301" r="6" fill="#fff"/><circle cx="629" cy="301" r="6" fill="#fff"/>
-<rect x="-900" y="312" width="3000" height="14" fill="#fffaf6"/><rect x="-900" y="326" width="3000" height="80" fill="#1f6f78"/>`}
-// --- estado: perfil + diário, local e na conta ---
-const novo=()=>({p:{gosta:[],evitar:[],clima:'',tempo:'',up:0},d:{}});let E=novo();const K='passaporte-otaku';
-try{const s=JSON.parse(localStorage.getItem(K));if(s?.p&&s.d)E=s}catch{}
-const EX={p:{gosta:['wes','her','wild','hora','bebop','akira','ghibli','cyber','demon','danda','naruto'],evitar:[],clima:'',tempo:''},d:{bebop:{st:'visto',nota:5},akira:{st:'visto'},chihiro:{st:'visto'},demon:{st:'visto'},danda:{st:'vendo'},naruto:{st:'vendo'},jjk:{st:'quero'}}};
-const vazio=()=>!E.p.gosta.length&&!Object.values(E.d).some(x=>x.st);
-const V=()=>vazio()?{p:{...EX.p,clima:E.p.clima,tempo:E.p.tempo},d:EX.d}:E;
-const local=()=>{try{localStorage.setItem(K,JSON.stringify(E));return true}catch{return false}};
-const diz=t=>$('salvo').textContent=t;
-function salva(id){(id=='perfil'?E.p:E.d[id]).up=Date.now();diz(local()?'Salvo neste aparelho.':'Não foi possível salvar neste aparelho.')}
-const marca=(id,o)=>{E.d[id]={...(E.d[id]||{}),...o};salva(id)};
-// --- levar para outro aparelho: os dados vão no próprio link, depois do #, e não passam por servidor ---
-const limpa=o=>{const r=novo(),p=o?.p||{},agora=Date.now(),up=v=>Math.min(+v||0,agora);r.p={gosta:(Array.isArray(p.gosta)?p.gosta:[]).filter(x=>Object.hasOwn(S,x)),evitar:(Array.isArray(p.evitar)?p.evitar:[]).filter(x=>Object.hasOwn(AL,x)),clima:Object.hasOwn(CL,p.clima)?p.clima:'',tempo:Object.hasOwn(TP,p.tempo)?p.tempo:'',up:up(p.up)};
-for(const a of A){const e=o?.d?.[a.id];if(e&&typeof e=='object')r.d[a.id]={st:['quero','vendo','visto','larguei'].includes(e.st)?e.st:'',nota:Math.max(0,Math.min(5,Math.round(+e.nota||0))),pers:String(e.pers??'').slice(0,40),txt:String(e.txt??'').slice(0,280),up:up(e.up)}}return r};
-E=limpa(E);
-const junta=o=>{if(o.p.up>(E.p.up||0))E.p=o.p;for(const k in o.d)if(o.d[k].up>(E.d[k]?.up||0))E.d[k]=o.d[k];local()};
-const link=()=>location.href.split('#')[0]+'#levar='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(E)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-function recebe(){if(!location.hash.startsWith('#levar='))return;let o=null;try{o=limpa(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(7).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))))}catch{}history.replaceState(null,'','#diario');if(!o)return alert('Este link está incompleto. Copie de novo no outro aparelho.');if(confirm('Juntar os gostos e o diário deste link ao que está neste aparelho?'))junta(o)}
-// --- recomendação ---
-const cos=(a,b)=>{let s=0,x=0,y=0;for(const k in a){x+=a[k]**2;s+=a[k]*(b[k]||0)}for(const k in b)y+=b[k]**2;return x&&y?s/Math.sqrt(x*y):0};
-const pula=new Set();
-function trilha(){const{p,d}=V(),g={};p.gosta.forEach(s=>{if(S[s])for(const[k,v]of Object.entries(vec(S[s][1])))g[k]=(g[k]||0)+v});
-const cabe=a=>!p.tempo||(p.tempo=='filme'?a.t=='f':p.tempo=='curta'?a.t=='s'&&a.q<=13:a.t=='s'&&a.q>13);
-let c=A.filter(a=>!['visto','vendo','larguei'].includes(d[a.id]?.st)&&cabe(a)&&!a.al.some(x=>p.evitar.includes(x))).map(a=>{let n=.5*cos(g,a.tg)+.5*Math.max(0,...p.gosta.map(s=>cos(vec(S[s][1]),a.tg)))+Math.min(3,p.gosta.filter(s=>a.p[s]).length)*.14;if(d[a.id]?.st=='quero')n+=.1;if(Object.keys(a.p).some(s=>d[s=='ghibli'?'chihiro':s]?.nota==5))n+=.18;
-if(p.clima)n+=Math.max(...CL[p.clima][1].split(' ').map(k=>a.tg[k]||0))*.17;return{a,n}});
-const out=[];while(c.length&&out.length<10+pula.size){c.forEach(o=>o.v=o.n-.22*Math.max(0,...out.slice(-3).map(z=>cos(z.tg,o.a.tg))));c.sort((x,y)=>y.v-x.v);out.push(c.shift().a)}
-return[...out.filter(a=>!pula.has(a.id)),...out.filter(a=>pula.has(a.id))].slice(0,10)}
-function porque(a,todos){const{p,d}=V(),r=Object.keys(a.p).filter(s=>p.gosta.includes(s)).map(s=>a.p[s]);if(!r.length){const g=p.gosta.map(s=>[s,cos(vec(S[s]?.[1]||'est0'),a.tg)]).sort((x,y)=>y[1]-x[1])[0],t=Object.entries(a.tg).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>TG[x[0]]).join(' e ');r.push(g&&g[1]>.35?`Você gosta de ${S[g[0]][0]}. Aqui também há ${t}.`:`Boa porta de entrada para ${t}.`)}
-if(d[a.id]?.st=='quero')r.push('Você já estava de olho nele.');return todos?r:r.slice(0,1)}
-// --- telas ---
-const ST={quero:'Quero ver',vendo:'Estou vendo',visto:'Já vi',larguei:'Larguei'};
-const chip=(id,t,on,at)=>`<button class="c" ${at}="${id}" aria-pressed="${!!on}">${esc(t)}</button>`;
-function hoje(){const t=trilha(),a=t[0],p=V().p;
-$('principal').innerHTML=a?`<div class="arte">${arte(a,innerWidth<=620)}</div><div class="info"><p class="lab">Seu próximo anime</p><h1>${a.n}</h1><p class="meta">${dur(a)}, ${a.ano}</p><p>${a.s}</p><p class="pq">${porque(a)[0]}</p><p><b>Sem desperdiçar tempo:</b> ${a.te}</p><div class="row"><button class="b p" data-comeca="${a.id}">Vou ver este</button><button class="b" data-pula="${a.id}">Hoje não</button><button class="b" data-a="${a.id}">Saber mais</button></div></div>`:`<div class="info" style="grid-column:1/-1"><h1>Nenhum anime cabe nesses filtros</h1><p>Mude o tempo ou o clima abaixo, ou reveja o que você prefere evitar.</p></div>`;
-$('climas').innerHTML=Object.entries(CL).map(([k,v])=>chip(k,v[0],p.clima==k,'data-clima')).join('');$('tempos').innerHTML=Object.entries(TP).map(([k,v])=>chip(k,v,p.tempo==k,'data-tempo')).join('');
-$('exemplo').innerHTML=vazio()?`<div class="passo"><h3>Esta trilha é um exemplo</h3><p>Ela foi feita para quem ama Wes Anderson, Her, Cowboy Bebop e Ghibli. Marque os seus gostos para receber a sua.</p><div class="row"><a class="b p" href="#gosto">Montar a minha</a><button class="b" data-ex>Usar este exemplo</button></div></div>`:'';
-$('trilha').innerHTML=t.slice(1).map(a=>`<li><button class="tk" data-a="${a.id}"><span class="arte">${arte(a)}</span><span><h3>${a.n}</h3><span class="meta">${dur(a)}</span><span class="txt">${porque(a)[0]}</span></span></button></li>`).join('')}
-function gosto(){$('q1').innerHTML=Object.entries(S).map(([k,v])=>chip(k,v[0],E.p.gosta.includes(k),'data-g')).join('');
-$('q2').innerHTML=A.map(a=>chip(a.id,a.n,['vendo','visto','larguei'].includes(E.d[a.id]?.st),'data-vi')).join('');
-$('q3').innerHTML=A.filter(a=>!['vendo','visto','larguei'].includes(E.d[a.id]?.st)).map(a=>chip(a.id,a.n,E.d[a.id]?.st=='quero','data-olho')).join('');
-$('q4').innerHTML=Object.entries(AL).map(([k,v])=>chip(k,v,E.p.evitar.includes(k),'data-ev')).join('')}
-const cz=(a,x)=>`<button class="cz" data-a="${a.id}"><span class="arte">${arte(a)}</span><b>${a.n}</b><small>${x}</small></button>`;
-function diario(){const g=Object.keys(ST).map(s=>[s,A.filter(a=>E.d[a.id]?.st==s)]).filter(x=>x[1].length),or=['vendo','quero','visto','larguei'];g.sort((x,y)=>or.indexOf(x[0])-or.indexOf(y[0]));
-$('listas').innerHTML=g.length?g.map(([s,l])=>`<h2>${ST[s]}</h2><div class="grade">${l.map(a=>{const e=E.d[a.id];return cz(a,e.nota?'★'.repeat(e.nota)+(e.txt?', com opinião':''):s=='quero'?dur(a):'Toque para opinar')}).join('')}</div>`).join(''):`<h2>Seu diário começa com um anime</h2><p>Marque “Vou ver este” na página Hoje, ou diga o que você já viu.</p><div><a class="b p" href="#gosto">Marcar o que já vi</a></div>`}
-let gen='';function catalogo(){const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nor($('busca').value.trim());$('gen').innerHTML=['','fut','act','fan','aco','hum','mis','mel','rom','est','sur'].map(k=>chip(k,k?TG[k][0].toUpperCase()+TG[k].slice(1):'Todos',gen==k,'data-gen')).join('');
-const l=A.filter(a=>nor(a.n).includes(q)&&(!gen||(a.tg[gen]||0)>1));$('grade').innerHTML=l.map(a=>cz(a,dur(a))).join('')||'<p>Nenhum anime encontrado. O catálogo ainda é pequeno, de propósito.</p>'}
-function tudo(){hoje();gosto();diario();catalogo()}
-let foco=null,urlC=null,blobC=null;
-function abre(id){const a=by[id],e=E.d[id]||{};foco=id;$('topo').innerHTML=arte(a,true);
-$('dc').innerHTML=`<div><h2 id="dt">${a.n}</h2><p class="meta">${dur(a)}, ${a.ano}</p></div><p>${a.s}</p><div class="pq">${porque(a,true).map(x=>`<p>${x}</p>`).join('')}</div><p><b>Sem desperdiçar tempo:</b> ${a.te}</p><p><b>Alertas:</b> ${a.al.length?a.al.map(x=>AL[x].toLowerCase()).join(', '):'nenhum dos que acompanhamos'}.</p>
-<div><a class="b" target="_blank" rel="noopener" href="https://www.justwatch.com/br/busca?q=${encodeURIComponent(a.n)}">Onde assistir no Brasil</a></div>
-<div class="campo claro"><span class="lab">Onde está na sua vida?</span><div class="row" id="sts"></div></div>
-<h3>Sua opinião</h3><div class="est" id="est" role="group" aria-label="Nota"></div>
-<label class="campo" for="pers"><span class="lab">Personagem favorito</span><input type="text" id="pers" maxlength="40" value="${esc(e.pers)}"></label>
-<label class="campo" for="txt"><span class="lab">O que você achou?</span><textarea id="txt" maxlength="280">${esc(e.txt)}</textarea></label>
-<div class="row"><button class="b p" id="gera">Criar cartão para stories</button></div><div id="cartao" class="campo"></div>`;det();if(!$('d').open)$('d').showModal();$('d').scrollTop=0}
-function det(){const e=E.d[foco]||{};$('sts').innerHTML=Object.entries(ST).map(([k,v])=>chip(k,v,e.st==k,'data-st')).join('');$('est').innerHTML=[1,2,3,4,5].map(i=>`<button data-n="${i}" class="${i<=(e.nota||0)?'on':''}" aria-label="${i} de 5" aria-pressed="${e.nota==i}">★</button>`).join('')}
-async function cartao(){const a=by[foco],e=E.d[foco]||{},c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');try{await document.fonts.load('700 80px Jost')}catch{}
-const F=(t,p)=>`${p} ${t}px Jost, Futura, sans-serif`,centro=(t,y,max,lh,lin)=>{const w=[];let l='';for(const p of t.split(/\s+/)){if(l&&x.measureText(l+' '+p).width>max){w.push(l);l=p}else l=l?l+' '+p:p}w.push(l);const v=w.slice(0,lin);if(w.length>lin)v[lin-1]+='…';v.forEach((s,i)=>x.fillText(s,540,y+i*lh,max));return y+v.length*lh};
-const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(arte(a).replace('<svg ','<svg width="600" height="800" '));await im.decode();
-x.fillStyle='#f4b3ab';x.fillRect(0,0,1080,1920);x.fillStyle='#6b1a2a';x.fillRect(0,0,1080,150);x.fillRect(0,1790,1080,130);x.fillStyle='#fffaf6';x.fillRect(80,220,920,1500);x.drawImage(im,240,280,600,800);
-x.textAlign='center';x.fillStyle='#fff';x.font=F(52,600);x.fillText('Passaporte Otaku',540,93);x.fillStyle='#3d0f1a';x.font=F(74,700);let y=centro(a.n,1175,820,78,2);
-if(e.nota){x.font='70px sans-serif';for(let i=0;i<5;i++){x.fillStyle=i<e.nota?'#c9342b':'#eec4bd';x.fillText('★',372+i*84,y+18)}y+=92}
-x.fillStyle='#3d0f1a';if(e.txt?.trim()){x.font=F(42,400);y=centro(e.txt.trim(),y+20,800,54,y>1400?4:6)}if(e.pers?.trim()){x.font=F(38,600);centro('Favorito: '+e.pers.trim(),Math.min(y+24,1690),800,44,1)}
-x.fillStyle='#fff';x.font=F(42,500);x.fillText({quero:'Na minha lista',vendo:'Assistindo agora',visto:'Assistido',larguei:'Larguei sem culpa'}[e.st]||'Minha próxima parada',540,1870);
-blobC=await new Promise(r=>c.toBlob(r,'image/png'));if(urlC)URL.revokeObjectURL(urlC);urlC=URL.createObjectURL(blobC);
-$('cartao').innerHTML=`<img src="${urlC}" alt="Cartão com a sua opinião sobre ${a.n}"><div class="row" style="justify-content:center"><button class="b" id="baixa">Compartilhar ou baixar</button></div>`;
-const arq=new File([blobC],'passaporte-'+a.id+'.png',{type:'image/png'});$('baixa').onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[arq]})){try{await navigator.share({files:[arq]})}catch{}return}const l=document.createElement('a');l.href=urlC;l.download=arq.name;l.click()}}
-const alt=(l,v)=>l.includes(v)?l.filter(x=>x!=v):[...l,v];
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset;let refoca=null;
-if(s.a)return abre(s.a);
-if(b.id=='fecha')return $('d').close();
-if(b.id=='gera'){b.disabled=true;cartao().catch(()=>$('cartao').textContent='Não foi possível criar o cartão. Tente de novo.').finally(()=>b.disabled=false);return}
-if(b.id=='leva'){const u=link(),i=$('lk');i.hidden=false;i.value=u;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Link copiado'},()=>i.select())??i.select();return}
-if(s.st){marca(foco,{st:E.d[foco]?.st==s.st?'':s.st});det();refoca=`[data-st="${s.st}"]`}
-else if(s.n){marca(foco,{nota:E.d[foco]?.nota==+s.n?0:+s.n,st:E.d[foco]?.st||'visto'});det();refoca=`[data-n="${s.n}"]`}
-else if(s.comeca){marca(s.comeca,{st:'vendo'});tudo();return abre(s.comeca)}
-else if(s.pula){if(pula.has(s.pula))pula.clear();pula.add(s.pula)}
-else if('clima'in s){E.p.clima=s.clima;pula.clear();salva('perfil');refoca=`[data-clima="${s.clima}"]`}
-else if('tempo'in s){E.p.tempo=s.tempo;pula.clear();salva('perfil');refoca=`[data-tempo="${s.tempo}"]`}
-else if('ex'in s){E.p={...E.p,gosta:[...EX.p.gosta]};salva('perfil');for(const k in EX.d)if(!E.d[k]?.st)marca(k,EX.d[k])}
-else if(s.g){E.p.gosta=alt(E.p.gosta,s.g);salva('perfil');refoca=`[data-g="${s.g}"]`}
-else if(s.ev){E.p.evitar=alt(E.p.evitar,s.ev);salva('perfil');refoca=`[data-ev="${s.ev}"]`}
-else if(s.vi){const on=['vendo','visto','larguei'].includes(E.d[s.vi]?.st);marca(s.vi,{st:on?'':'visto'});refoca=`[data-vi="${s.vi}"]`}
-else if(s.olho){marca(s.olho,{st:E.d[s.olho]?.st=='quero'?'':'quero'});refoca=`[data-olho="${s.olho}"]`}
-else if('gen'in s){gen=s.gen;catalogo();document.querySelector(`[data-gen="${gen}"]`)?.focus();return}
-else return;tudo();if(refoca)document.querySelector(refoca)?.focus({preventScroll:true})});
-document.addEventListener('input',ev=>{if(ev.target.id=='busca')return catalogo();if(['txt','pers'].includes(ev.target.id)&&foco)marca(foco,{[ev.target.id]:ev.target.value,st:E.d[foco]?.st||'visto'})});
-$('d').addEventListener('click',e=>{if(e.target==$('d'))$('d').close()});$('d').addEventListener('close',()=>{foco=null;tudo()});
-function rota(){const h=['hoje','gosto','diario','catalogo'].includes(location.hash.slice(1))?location.hash.slice(1):'hoje';for(const v of['hoje','gosto','diario','catalogo'])$('v-'+v).hidden=v!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#levar=')){recebe();tudo()}rota()});recebe();tudo();rota();
+<footer class="rodape"><div class="w"><p>Projeto independente de fã para fã, sem vínculo com estúdios, editoras ou serviços de streaming. As ilustrações são originais, criadas com ajuda de IA, e não representam a arte oficial das obras.</p><p id="vend"></p><p><a href="termos.html">Termos de uso</a> e <a href="privacidade.html">privacidade</a></p></div></footer>
+<script src="config.js"></script><script src="dados.js"></script><script>{
+const $=i=>document.getElementById(i),op=['wes','her','stranger','potter','dorama','marvel','hora','games','musica','bad','ghibli','dbz'],pick={wes:'eizouken',her:'eve',stranger:'danda',potter:'fma',dorama:'violet',marvel:'mob',hora:'dungeon',games:'frieren',musica:'bebop',bad:'death',ghibli:'natsume',dbz:'mob'};
+function mostra(k){$('mini').innerHTML=op.map(o=>`<button class="c" data-k="${o}" aria-pressed="${o==k}">${S[o][0]}</button>`).join('');const a=DADOS.find(x=>x[0]==pick[k]);$('res').innerHTML=`<div class="foto"><img class="art" src="arte/${a[7]}.jpg" alt=""></div><div class="dentro" style="align-content:center"><h3 class="tit" style="font-size:clamp(25px,3.6vw,38px)">${a[1]}</h3><p>${a[8]}</p><p class="fala">${a[10][k]}</p><p style="margin-top:8px"><b>Sem desperdiçar tempo:</b> ${a[9]}</p><div><a class="b p" href="app.html#gosto">Fazer o meu perfil completo</a></div></div>`}
+$('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mostra(b.dataset.k);document.querySelector(`[data-k="${b.dataset.k}"]`).focus({preventScroll:true})}});mostra('wes');
+$('pr').textContent=CONFIG.preco;$('tl').innerHTML=TITULOS.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+if(/^https:\/\//.test(CONFIG.checkout)){const a=document.createElement('a');a.className='b p';a.href=CONFIG.checkout;a.textContent='Quero o Passaporte';$('buy').append(a)}else $('buy').innerHTML='<p class="lab">As vendas abrem em breve. Comece pelo grátis.</p>';
+$('vend').textContent=[CONFIG.vendedor,CONFIG.documento,CONFIG.endereco,CONFIG.contato].filter(Boolean).join('. ');
 }</script></body></html>
