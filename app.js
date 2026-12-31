@@ -155,7 +155,7 @@ else if('ev'in s){E.p.evitar=alt(E.p.evitar,s.ev);salvaP();r=`[data-ev="${s.ev}"
 else if('vi'in s){marca(s.vi,{st:feito(s.vi)?'':'visto'});r=`[data-vi="${s.vi}"]`}
 else if('gen'in s){gen=s.gen;ate=24;catalogo();document.querySelector(`[data-gen="${gen}"]`)?.focus();return}
 else if('tr'in s){aberta=aberta==+s.tr?-1:+s.tr;trilhas();$('trT')?.focus();$('trT')?.scrollIntoView();return}
-else return;tudo();if(r)document.querySelector(r)?.focus({preventScroll:true})});
+else return;tudo();const el=r&&document.querySelector(r);if(el){el.classList.add('novo');el.focus({preventScroll:true})}});
 document.addEventListener('input',ev=>{const i=ev.target.id;if(i=='busca'){ate=24;return catalogo()}if(i=='jaq')return pilha();if((i=='txt'||i=='pers')&&foco)marca(foco,{[i]:ev.target.value,st:st(foco)||'visto'})});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id=='genS'){gen=t.value;ate=24;catalogo()}if(t.id=='traz'&&t.files[0]){abreCopia(t.files[0]);t.value=''}});
 document.addEventListener('submit',async ev=>{if(ev.target.id!='fc')return;ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;$('fm').textContent='Conferindo…';try{await ativa($('cod').value);tudo();scrollTo(0,0)}catch(e){$('fm').textContent=erroCod(e)}b.disabled=false});
