@@ -19,7 +19,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:p
 .bilhetes{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:15px 12px}
 .bilhete{position:relative;border:0;text-align:left;min-height:62px;padding:10px 14px 8px 29px;font-weight:800;line-height:1.2;display:flex;align-items:center;background:radial-gradient(circle at 0 50%,transparent 9px,var(--papel) 10px);filter:drop-shadow(0 0 1px var(--ink)) drop-shadow(2px 3px 0 var(--ink));touch-action:manipulation}
 .bilhete::before{content:"";position:absolute;left:18px;top:7px;bottom:7px;border-left:3px dotted #17131f80}
-.bilhete:not(.liso)::after{content:"好き";position:absolute;right:-7px;top:-15px;width:36px;height:36px;display:grid;place-items:center;background:#fff;border:3px solid #b3170f;border-radius:50%;color:#b3170f;font:400 14px/1 "Dela Gothic One",sans-serif;transform:rotate(-14deg) scale(1.7);opacity:0;pointer-events:none}
+.bilhete:not(.liso)::after{content:"好き";position:absolute;right:-7px;top:-15px;width:36px;height:36px;display:grid;place-items:center;background:#fff;border:3px solid #b3170f;border-radius:50%;color:#b3170f;font:400 14px/1 "Dela Gothic One",sans-serif;transform:rotate(-14deg) scale(.5);opacity:0;pointer-events:none}
 .bilhete[aria-pressed=true]::after{opacity:1;transform:rotate(-14deg) scale(1)}.bilhete[aria-pressed=true]{background:radial-gradient(circle at 0 50%,transparent 9px,#fff 10px)}
 .bilhete.liso[aria-pressed=true]{background:radial-gradient(circle at 0 50%,transparent 9px,var(--ink) 10px);color:var(--sun)}.bilhete.liso[aria-pressed=true]::before{border-color:var(--sun)}
 .bilhete:focus-visible{outline-offset:0}
@@ -60,5 +60,6 @@ details{border:3px solid var(--ink);background:#fff}details+details{border-top:0
 .links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{min-height:44px;display:inline-flex;align-items:center}
 .rodape{background:var(--ink);color:#fff;padding-block:30px;font-size:15px}.rodape .w{display:grid;gap:10px}
 .texto{max-width:760px}.texto h2{font-size:24px;margin-top:20px}.texto li{margin-block:6px}
-@media(prefers-reduced-motion:no-preference){.bilhete::after{transition:transform .16s cubic-bezier(.3,1.6,.6,1),opacity .06s}.vol{transition:transform .18s}.b{transition:transform .12s}.b:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:no-preference){.bilhete[aria-pressed=true]::after{animation:carimbo .18s cubic-bezier(.3,1.4,.6,1)}@keyframes carimbo{from{opacity:0;transform:rotate(-14deg) scale(1.7)}}.vol{transition:transform .18s}.b{transition:transform .12s}.b:active{transform:scale(.97)}}
 @media(max-width:620px){.kippu{grid-template-columns:66px minmax(0,1fr)}.kippu img{width:66px;height:66px}}
+.sec{overflow-x:clip}
