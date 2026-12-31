@@ -11,7 +11,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:p
 .topo{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
 .topo .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Dela Gothic One",sans-serif;font-size:18px;line-height:1.1}
-.marca img{width:42px;height:42px;border-radius:50%;border:2px solid #fff}
+.marca img{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #fff}
 .b{color:var(--ink);min-height:50px;padding:9px 22px;border:3px solid var(--ink);background:#fff;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
 .b.p{background:var(--red);color:#fff}.b.s{background:var(--sun)}.b:hover{filter:brightness(1.07)}
 .row{display:flex;flex-wrap:wrap;gap:9px}
